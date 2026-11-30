@@ -1,0 +1,32 @@
+# Outputs of the experiments: logs, tables and figures (see REPRODUCE.md)
+src/results/
+src/plots/
+logs/
+
+# Graphs are downloaded and preprocessed on demand by src/download_datasets.py;
+# only the four small preprocessed graphs are committed.
+src/data/*
+!src/data/bitcoin_otc.txt
+!src/data/college_msg.txt
+!src/data/eu_email.txt
+!src/data/ego_facebook.txt
+
+# Compiled from src/dataset_stats.cpp on first use by collectdatastats.py
+src/dataset_stats
+
+# Third-party KDD'24 STC-DEN baseline, fetched by scripts/fetch_stcden_baseline.sh
+# and never redistributed (see src/baselines/stc_den_kdd24/PROVENANCE.md)
+src/baselines/stc_den_kdd24/construct_stc_den.py
+src/baselines/stc_den_kdd24/utils.py
+
+# Apptainer image
+*.sif
+
+# Python, editors and OS
+__pycache__/
+*.py[cod]
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~

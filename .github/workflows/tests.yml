@@ -1,0 +1,21 @@
+# Unit tests and a small run of the two N-ESPRESSO algorithms on the host.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install dependencies
+        run: pip install networkx numpy scipy pandas scikit-learn matplotlib seaborn pyarrow psutil
+      - name: Unit tests
+        run: ESPRESSO_NO_CONTAINER=1 PYTHON=python ./reproduce.sh test
+      - name: Smoke run
+        run: ESPRESSO_NO_CONTAINER=1 PYTHON=python ./reproduce.sh smoke

@@ -1,0 +1,29 @@
+Bootstrap: docker
+From: mambaorg/micromamba:1.5
+
+# One image for every step of the experiments: g++ (dataset statistics), the
+# Python environment and TeX Live (the figures are typeset with Libertine).
+# The repository is not copied into the image; reproduce.sh binds it at run time.
+#
+#   apptainer build --fakeroot espresso.sif container/espresso.def    (from the repository root)
+
+%files
+    container/environment.yml /opt/environment.yml
+
+%post
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update && apt-get install -y --no-install-recommends \
+        g++ make git curl unzip ca-certificates \
+        texlive-latex-extra texlive-fonts-extra cm-super dvipng ghostscript
+    rm -rf /var/lib/apt/lists/*
+
+    micromamba install -y -n base -f /opt/environment.yml
+    micromamba clean -a -y
+
+%environment
+    export PATH=/opt/conda/bin:$PATH
+    export LC_ALL=C.UTF-8
+    export MPLCONFIGDIR=/tmp/matplotlib
+
+%runscript
+    exec "$@"

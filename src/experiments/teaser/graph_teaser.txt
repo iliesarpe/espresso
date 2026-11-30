@@ -1,0 +1,17 @@
+# Teaser figure (Figure 1) dataset.
+# Letters -> integer ids (see node_labels.json): q=0 s=1 t=2 u=3 v=4 w=5
+# Original letter edges: q-v, v-u, v-w, v-t, u-t, w-t, w-s, t-s
+#
+# Weight column is a documented placeholder (1.0): n-espresso.py's objective
+# is purely structural and never reads/uses edge weights (W_sum = sum(1-p),
+# no weight multiplication anywhere in NESpressoNL), consistent with the
+# paper's own framing ("tie-strength inference from an observed unweighted
+# graph using topology alone", the manuscript).
+0 4 1.0
+1 2 1.0
+1 5 1.0
+2 3 1.0
+2 4 1.0
+2 5 1.0
+3 4 1.0
+4 5 1.0

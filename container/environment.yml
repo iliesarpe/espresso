@@ -1,0 +1,23 @@
+# Python environment of the experiments (also installed into the Apptainer image).
+#   conda env create -f container/environment.yml && conda activate espresso
+name: espresso
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - networkx
+  - numpy
+  - scipy
+  - scikit-learn
+  - matplotlib
+  - seaborn
+  - pandas
+  - pyarrow
+  - psutil
+  - pip
+  - pip:
+    # Required only by the third-party KDD'24 STC-DEN baseline that
+    # scripts/fetch_stcden_baseline.sh downloads; both are imported at its
+    # module level, so they must be present before driver_stcden.py runs.
+    - heapdict
+    - fibonacci-heap-mod
