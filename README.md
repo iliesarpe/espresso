@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+    <img src="docs/logo-light.svg" width="180" alt="ESPRESSO logo: a cup of coffee holding a graph with strong (solid) and weak (dashed) edges">
+  </picture>
+</p>
+
 # ESPRESSO: probabilistic edge strength under triadic pressure
 
 [![tests](https://github.com/iliesarpe/espresso/actions/workflows/tests.yml/badge.svg)](https://github.com/iliesarpe/espresso/actions/workflows/tests.yml)
@@ -99,3 +106,7 @@ datasets, and the hardware of the paper.
 MIT, see [LICENSE](LICENSE). The STC-DEN baseline of Wickrama Arachchi et al. (KDD 2024)
 is not redistributed; `scripts/fetch_stcden_baseline.sh` downloads it from its authors
 (see `src/baselines/stc_den_kdd24/PROVENANCE.md`).
+
+The logo is drawn by `docs/make_logo.py`: the edges in the cup are labeled by
+N-ESPRESSO with the parameters of Figure 1, solid for strong ties ($p_e > 1/2$) and
+dashed for weak ties.
