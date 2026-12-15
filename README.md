@@ -9,6 +9,7 @@
 
 [![tests](https://github.com/iliesarpe/espresso/actions/workflows/tests.yml/badge.svg)](https://github.com/iliesarpe/espresso/actions/workflows/tests.yml)
 [![WSDM 2027](https://img.shields.io/badge/WSDM-2027-4b44ce.svg)](#citation)
+[![arXiv](https://img.shields.io/badge/arXiv-2611.40916-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.40916)
 [![Python 3.10](https://img.shields.io/badge/python-3.10-3776AB.svg?logo=python&logoColor=white)](container/environment.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
